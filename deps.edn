@@ -1,0 +1,12 @@
+{:paths ["src" "resources"]
+ :deps  {org.clojure/clojure        {:mvn/version "1.12.0"}
+         org.babashka/sci           {:mvn/version "0.15.56"}
+         io.github.artmsh/clj-tools-agents {:git/url "https://github.com/artmsh/clj-tools-agents.git"
+                                            :git/sha "0ec692ec5f68ab1624ce3935d478da4104d9498d"}}
+ :aliases
+ {;; the gateway's TLS chain is anchored in the macOS keychain, not the JDK cacerts.
+  :run  {:jvm-opts  ["-Djavax.net.ssl.trustStoreType=KeychainStore"]
+         :main-opts ["-m" "seed.core"]}
+  :test {:extra-paths ["test"]
+         :jvm-opts    ["-Djavax.net.ssl.trustStoreType=KeychainStore"]
+         :main-opts   ["-m" "seed.core-test"]}}}

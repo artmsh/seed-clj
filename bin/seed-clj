@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Plant or resume a seed-clj agent in the current directory (state in ./self/).
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+dir="$PWD"
+cd "$here"
+exec clojure -M:run --dir "$dir" "$@"
