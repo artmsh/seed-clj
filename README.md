@@ -52,3 +52,7 @@ The JVM uses `-Djavax.net.ssl.trustStoreType=KeychainStore` because the gateway'
 ## Tests
 
 `clojure -M:test` runs hermetic tests against a scripted model, restarting real `self/` dirs.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE).
